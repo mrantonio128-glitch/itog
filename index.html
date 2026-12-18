@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Моя книжная полка</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>📚 Моя книжная полка</h1>
+    <p>Найдите книгу, добавьте её на полку и отмечайте прочитанное</p>
+  </header>
+
+  <main class="container">
+    <!-- Блок поиска -->
+    <section class="card">
+      <h2>Поиск книг</h2>
+      <form id="search-form" class="search-form">
+        <input id="search-input" type="text"
+               placeholder="Например: Harry Potter"
+               autocomplete="off" />
+        <button type="submit">Найти</button>
+      </form>
+      <p id="search-message" class="message"></p>
+      <div id="search-results" class="grid"></div>
+    </section>
+
+    <!-- Блок полки -->
+    <section class="card">
+      <h2>Моя полка <span id="shelf-count" class="badge">0</span></h2>
+
+      <div class="controls">
+        <label>
+          Показать:
+          <select id="filter-select">
+            <option value="all">Все</option>
+            <option value="read">Прочитанные</option>
+            <option value="unread">Непрочитанные</option>
+          </select>
+        </label>
+        <label>
+          Сортировка:
+          <select id="sort-select">
+            <option value="title">По названию</option>
+            <option value="year">По году</option>
+            <option value="author">По автору</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="shelf-list" class="grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
